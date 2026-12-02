@@ -1,0 +1,16 @@
+def Countriangles(A):
+    sides = sorted(A)
+    count = 0
+
+    for k in range(2, len(sides)): #Fix sides[k] as the longest side and search the positions before it.
+        left = 0
+        right = k - 1
+
+        while left < right:
+            if sides[left] + sides[right] > sides[k]:#Count all first sides that work with this right side.
+                count += right - left
+                right -= 1
+            else:#Even the biggest available partner is too small for left.
+                left += 1
+
+    return count
