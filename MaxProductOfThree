@@ -1,0 +1,7 @@
+def maxProductoTree(A):
+    nums = sorted(A)
+
+    threelargest = nums[-1] * nums[-2] * nums[-3] #Negative indexes count from the end, making nums[-1] the largest.
+
+    twosmallest = nums[0] * nums[1] * nums[-1] #Two smallest might be negatives that multiply to a positive
+    return max(threelargest, twosmallest)
