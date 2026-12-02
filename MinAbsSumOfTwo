@@ -1,0 +1,18 @@
+def SumOfTwo(A):
+    nums = sorted(A)
+    left = 0
+    right = len(nums) - 1
+    best = abs(nums[left] + nums[right])
+    #equality matters because a number can be paired with itself.
+    while left <= right:
+        total = nums[left] + nums[right]
+        best = min(best, abs(total))
+#use the signed sum here because its sign tells us which way to move.
+        if total < 0:
+            left += 1
+        elif total > 0:
+            right -= 1
+        else:
+            return 0
+
+    return best
