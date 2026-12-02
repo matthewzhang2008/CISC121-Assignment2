@@ -1,0 +1,10 @@
+def solution(A):
+    sides = sorted(A)
+
+    # Start at index 2 because we need two sides before the longest one.
+    for k in range(2, len(sides)):
+        if sides[k - 2] + sides[k - 1] > sides[k]:
+            return 1
+
+    # Also handles arrays with fewer than three sides.
+    return 0
